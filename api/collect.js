@@ -33,7 +33,7 @@ export default async function handler(req, res) {
     }
     const payload = await collectLotteryData();
     const blob = await put(BLOB_KEY, JSON.stringify(payload), {
-      access: 'public',
+      access: 'private',
       contentType: 'application/json; charset=utf-8',
       allowOverwrite: true,
       token,

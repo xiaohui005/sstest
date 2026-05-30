@@ -1,4 +1,4 @@
-import {list} from '@vercel/blob';
+import {get} from '@vercel/blob';
 
 const BLOB_KEY = 'latest-records.json';
 
@@ -16,13 +16,15 @@ export default async function handler(req, res) {
       });
       return;
     }
-    const blobs = await list({prefix: BLOB_KEY, limit: 1, token});
-    const blob = blobs.blobs.find((item) => item.pathname === BLOB_KEY) || blobs.blobs[0];
+    const blob = await get(BLOB_KEY, {access: 'private', token});
     if (!blob) {
       res.status(404).json({ok: false, error: 'No collected data'});
       return;
     }
-    const response = await fetch(blob.url, {cache: 'no-store'});
+    const response = await fetch(blob.url, {
+      cache: 'no-store',
+      headers: blob.headers || {},
+    });
     if (!response.ok) throw new Error(`Blob read failed: ${response.status}`);
     const payload = await response.json();
     res.setHeader('Cache-Control', 'no-store');

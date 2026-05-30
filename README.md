@@ -82,7 +82,7 @@ powershell -ExecutionPolicy Bypass -File .\install-task.ps1 -RunAt 22:00
 
 需要在 Vercel 项目中配置：
 
-- `BLOB_READ_WRITE_TOKEN`：Vercel Blob 读写令牌。
+- `BLOB_READ_WRITE_TOKEN`：Vercel Blob 读写令牌；当前代码按 Private Blob store 写入和读取。
 - `COLLECT_SECRET`：可选；配置后手动调用 `/api/collect` 需要带 `?secret=...` 或 `x-collect-secret`。如果希望看板按钮直接可用，不要配置此项。
 - `SOURCE_URL`：可选；默认 `https://2025kj.zkclhb.com:2025/am.html`。
 - `MAX_COLLECT_PAGES`：可选；默认 `80`。
