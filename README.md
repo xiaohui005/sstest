@@ -75,7 +75,6 @@ Start-ScheduledTask -TaskName Fetch-AM-Lottery-Records
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\install-task.ps1 -RunAt 22:00
 ```
-
 ## Vercel 线上采集
 
 线上采集使用 Node.js API，不直接执行 `fetch-am.ps1`。
