@@ -87,6 +87,8 @@ powershell -ExecutionPolicy Bypass -File .\install-task.ps1 -RunAt 22:00
 - `SOURCE_URL`：可选；默认 `https://2025kj.zkclhb.com:2025/am.html`。
 - `MAX_COLLECT_PAGES`：可选；默认 `80`。
 
+连接或修改 Vercel Blob 后必须重新部署一次；旧部署不会自动获得新环境变量。确认 `BLOB_READ_WRITE_TOKEN` 作用域包含当前访问的环境，例如 Production 域名需要勾选 Production。
+
 接口：
 
 - `GET /api/data`：读取最近一次采集数据。

@@ -2,9 +2,21 @@ import {list} from '@vercel/blob';
 
 const BLOB_KEY = 'latest-records.json';
 
+function blobToken() {
+  return process.env.BLOB_READ_WRITE_TOKEN || '';
+}
+
 export default async function handler(req, res) {
   try {
-    const blobs = await list({prefix: BLOB_KEY, limit: 1});
+    const token = blobToken();
+    if (!token) {
+      res.status(500).json({
+        ok: false,
+        error: 'Missing BLOB_READ_WRITE_TOKEN. Link a Vercel Blob store to this project, enable it for the current environment, then redeploy.',
+      });
+      return;
+    }
+    const blobs = await list({prefix: BLOB_KEY, limit: 1, token});
     const blob = blobs.blobs.find((item) => item.pathname === BLOB_KEY) || blobs.blobs[0];
     if (!blob) {
       res.status(404).json({ok: false, error: 'No collected data'});
