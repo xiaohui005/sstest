@@ -1637,7 +1637,11 @@ function New-DashboardHtml {
 <body>
   <header>
     <h1>&#24320;&#22870;&#35760;&#24405;&#25968;&#25454;&#30475;&#26495;</h1>
-    <a href="index.html">&#36820;&#22238;&#24320;&#22870;&#35760;&#24405;</a>
+    <div class="actions">
+      <button id="manual-collect" class="primary" type="button">&#25163;&#21160;&#37319;&#38598;</button>
+      <span id="collect-status" class="muted"></span>
+      <a href="index.html">&#36820;&#22238;&#24320;&#22870;&#35760;&#24405;</a>
+    </div>
   </header>
   <main>
     <nav class="tabs">
@@ -1691,6 +1695,59 @@ __EMBEDDED_JSON__
     }
     function sourceOptions(selected = 'am') {
       return `<option value="am" ${selected === 'am' ? 'selected' : ''}>&#28595;&#38376;</option><option value="hk" ${selected === 'hk' ? 'selected' : ''}>&#39321;&#28207;</option>`;
+    }
+    function sanzhongBacktestStatus(source) {
+      const sourcePrediction = (generatedPredictions.sanzhong || []).find(item => item.source === source);
+      return sourcePrediction?.backtest ? `${sourcePrediction.method || ''}:${sourcePrediction.backtest.hitRate || 0}%` : '';
+    }
+    function resetRecordCaches() {
+      sourceRecordCache.am = null;
+      sourceRecordCache.hk = null;
+    }
+    function applyPayload(data) {
+      records = data.records || [];
+      summary = data.summary || {};
+      generatedPredictions = data.predictions || {next: [], sanzhong: []};
+      gamePredictions = data.games || {items: []};
+      forecastPredictions = data.forecasts || {items: []};
+      resetRecordCaches();
+    }
+    function isHostedDashboard() {
+      return location.protocol === 'http:' || location.protocol === 'https:';
+    }
+    async function loadOnlineDataIfHosted() {
+      if (!isHostedDashboard()) return false;
+      try {
+        const response = await fetch('/api/data', {cache: 'no-store'});
+        if (!response.ok) return false;
+        const data = await response.json();
+        applyPayload(data);
+        return true;
+      } catch (err) {
+        return false;
+      }
+    }
+    async function manualCollect() {
+      const button = document.getElementById('manual-collect');
+      const status = document.getElementById('collect-status');
+      if (!isHostedDashboard()) {
+        status.textContent = '&#26412;&#22320;&#25991;&#20214;&#19981;&#33021;&#30452;&#25509;&#35843;&#29992; Vercel &#37319;&#38598;&#25509;&#21475;';
+        return;
+      }
+      button.disabled = true;
+      status.textContent = '&#37319;&#38598;&#20013;...';
+      try {
+        const response = await fetch('/api/collect', {method: 'POST'});
+        const result = await response.json();
+        if (!response.ok || !result.ok) throw new Error(result.error || '&#37319;&#38598;&#22833;&#36133;');
+        await loadOnlineDataIfHosted();
+        status.textContent = `&#37319;&#38598;&#23436;&#25104;&#65306;${result.summary?.generatedAt || ''}`;
+        renderOverview();
+      } catch (err) {
+        status.textContent = `&#37319;&#38598;&#22833;&#36133;&#65306;${err.message}`;
+      } finally {
+        button.disabled = false;
+      }
     }
     function renderOverview() {
       const selected = document.getElementById('overview-source')?.value || 'am';
@@ -2077,17 +2134,18 @@ __EMBEDDED_JSON__
       daily: renderDaily
     };
     tabs.forEach(btn => btn.addEventListener('click', () => { tabs.forEach(item => item.classList.remove('active')); btn.classList.add('active'); renderers[btn.dataset.tab](); }));
-    try {
-      const data = JSON.parse(document.getElementById('embedded-records').textContent);
-      records = data.records || [];
-      summary = data.summary || {};
-      generatedPredictions = data.predictions || {next: [], sanzhong: []};
-      gamePredictions = data.games || {items: []};
-      forecastPredictions = data.forecasts || {items: []};
-      renderOverview();
-    } catch (err) {
-      app.innerHTML = `<section class="panel"><h2>&#25968;&#25454;&#21152;&#36733;&#22833;&#36133;</h2><p>${esc(err.message)}</p></section>`;
+    async function initDashboard() {
+      try {
+        const embedded = JSON.parse(document.getElementById('embedded-records').textContent);
+        applyPayload(embedded);
+        await loadOnlineDataIfHosted();
+        document.getElementById('manual-collect').addEventListener('click', manualCollect);
+        renderOverview();
+      } catch (err) {
+        app.innerHTML = `<section class="panel"><h2>&#25968;&#25454;&#21152;&#36733;&#22833;&#36133;</h2><p>${esc(err.message)}</p></section>`;
+      }
     }
+    initDashboard();
   </script>
 </body>
 </html>

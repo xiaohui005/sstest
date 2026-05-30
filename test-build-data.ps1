@@ -288,6 +288,15 @@ try {
     if (-not $dashboard.Contains('data-tab="overview"') -or -not $dashboard.Contains('data-tab="games"') -or -not $dashboard.Contains('data-tab="daily"') -or -not $dashboard.Contains('data-tab="forecast"') -or -not $dashboard.Contains('data-tab="window5"')) {
         throw 'dashboard should expose overview, games, forecast, 5-window, and daily tabs'
     }
+    if (-not $dashboard.Contains('id="manual-collect"')) {
+        throw 'dashboard should render manual collect button'
+    }
+    if (-not $dashboard.Contains("fetch('/api/collect'")) {
+        throw 'dashboard should call collect API'
+    }
+    if (-not $dashboard.Contains("fetch('/api/data'")) {
+        throw 'dashboard should load online data API when hosted'
+    }
     if ($dashboard.Contains('data-tab="trend"') -or $dashboard.Contains('data-tab="picker"') -or $dashboard.Contains('data-tab="sandbox"')) {
         throw 'dashboard should not expose trend, picker, or sandbox modules'
     }

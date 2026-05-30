@@ -1,6 +1,6 @@
 {
     "summary":  {
-                    "generatedAt":  "2026-05-30 22:54:45",
+                    "generatedAt":  "2026-05-30 21:37:13",
                     "totalRecords":  2941,
                     "totalBalls":  20587,
                     "bySource":  {
@@ -198161,7 +198161,7 @@
                                                          "15",
                                                          "17"
                                                      ],
-                                         "createdAt":  "2026-05-30 22:54:46",
+                                         "createdAt":  "2026-05-30 21:37:16",
                                          "savedBy":  "fetch"
                                      },
                                      {
@@ -198181,7 +198181,7 @@
                                                          "45",
                                                          "06"
                                                      ],
-                                         "createdAt":  "2026-05-30 22:54:46",
+                                         "createdAt":  "2026-05-30 21:37:16",
                                          "savedBy":  "fetch"
                                      },
                                      {
@@ -198846,7 +198846,7 @@
                                                           },
                                              "verifiedCandidates":  18424,
                                              "method":  "exhaustive-49c3-portfolio",
-                                             "createdAt":  "2026-05-30 22:54:46",
+                                             "createdAt":  "2026-05-30 21:37:16",
                                              "savedBy":  "fetch"
                                          },
                                          {
@@ -199069,7 +199069,7 @@
                                                           },
                                              "verifiedCandidates":  18424,
                                              "method":  "exhaustive-49c3-portfolio",
-                                             "createdAt":  "2026-05-30 22:54:46",
+                                             "createdAt":  "2026-05-30 21:37:16",
                                              "savedBy":  "fetch"
                                          },
                                          {
@@ -202861,7 +202861,7 @@
                                      ]
                     },
     "games":  {
-                  "generatedAt":  "2026-05-30 22:55:13",
+                  "generatedAt":  "2026-05-30 21:38:04",
                   "items":  [
                                 {
                                     "id":  "am-special-number-2026-151-ant-colony",
@@ -210518,7 +210518,7 @@
                             ]
               },
     "forecasts":  {
-                      "generatedAt":  "2026-05-30 22:55:24",
+                      "generatedAt":  "2026-05-30 21:38:23",
                       "items":  [
                                     {
                                         "id":  "am-forecast-special-number-2026-151",

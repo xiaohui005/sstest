@@ -75,3 +75,21 @@ Start-ScheduledTask -TaskName Fetch-AM-Lottery-Records
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\install-task.ps1 -RunAt 22:00
 ```
+
+## Vercel 线上采集
+
+线上采集使用 Node.js API，不直接执行 `fetch-am.ps1`。
+
+需要在 Vercel 项目中配置：
+
+- `BLOB_READ_WRITE_TOKEN`：Vercel Blob 读写令牌。
+- `COLLECT_SECRET`：可选；配置后手动调用 `/api/collect` 需要带 `?secret=...` 或 `x-collect-secret`。如果希望看板按钮直接可用，不要配置此项。
+- `SOURCE_URL`：可选；默认 `https://2025kj.zkclhb.com:2025/am.html`。
+- `MAX_COLLECT_PAGES`：可选；默认 `80`。
+
+接口：
+
+- `GET /api/data`：读取最近一次采集数据。
+- `POST /api/collect`：执行采集并写入 Blob。
+
+定时任务在 `vercel.json` 中配置为 UTC `13:45`，对应北京时间 `21:45`。
