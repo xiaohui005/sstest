@@ -1731,20 +1731,20 @@ __EMBEDDED_JSON__
       const button = document.getElementById('manual-collect');
       const status = document.getElementById('collect-status');
       if (!isHostedDashboard()) {
-        status.textContent = '&#26412;&#22320;&#25991;&#20214;&#19981;&#33021;&#30452;&#25509;&#35843;&#29992; Vercel &#37319;&#38598;&#25509;&#21475;';
+        status.textContent = '本地文件不能直接调用 Vercel 采集接口';
         return;
       }
       button.disabled = true;
-      status.textContent = '&#37319;&#38598;&#20013;...';
+      status.textContent = '采集中...';
       try {
         const response = await fetch('/api/collect', {method: 'POST'});
         const result = await response.json();
-        if (!response.ok || !result.ok) throw new Error(result.error || '&#37319;&#38598;&#22833;&#36133;');
+        if (!response.ok || !result.ok) throw new Error(result.error || '采集失败');
         await loadOnlineDataIfHosted();
-        status.textContent = `&#37319;&#38598;&#23436;&#25104;&#65306;${result.summary?.generatedAt || ''}`;
+        status.textContent = `采集完成：${result.summary?.generatedAt || ''}`;
         renderOverview();
       } catch (err) {
-        status.textContent = `&#37319;&#38598;&#22833;&#36133;&#65306;${err.message}`;
+        status.textContent = `采集失败：${err.message}`;
       } finally {
         button.disabled = false;
       }

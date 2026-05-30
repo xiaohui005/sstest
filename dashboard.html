@@ -88,7 +88,7 @@
   <script id="embedded-records" type="application/json">
 {
     "summary":  {
-                    "generatedAt":  "2026-05-30 21:37:13",
+                    "generatedAt":  "2026-05-30 22:37:20",
                     "totalRecords":  2941,
                     "totalBalls":  20587,
                     "bySource":  {
@@ -198249,7 +198249,7 @@
                                                          "15",
                                                          "17"
                                                      ],
-                                         "createdAt":  "2026-05-30 21:37:16",
+                                         "createdAt":  "2026-05-30 22:37:23",
                                          "savedBy":  "fetch"
                                      },
                                      {
@@ -198269,7 +198269,7 @@
                                                          "45",
                                                          "06"
                                                      ],
-                                         "createdAt":  "2026-05-30 21:37:16",
+                                         "createdAt":  "2026-05-30 22:37:23",
                                          "savedBy":  "fetch"
                                      },
                                      {
@@ -198934,7 +198934,7 @@
                                                           },
                                              "verifiedCandidates":  18424,
                                              "method":  "exhaustive-49c3-portfolio",
-                                             "createdAt":  "2026-05-30 21:37:16",
+                                             "createdAt":  "2026-05-30 22:37:23",
                                              "savedBy":  "fetch"
                                          },
                                          {
@@ -199157,7 +199157,7 @@
                                                           },
                                              "verifiedCandidates":  18424,
                                              "method":  "exhaustive-49c3-portfolio",
-                                             "createdAt":  "2026-05-30 21:37:16",
+                                             "createdAt":  "2026-05-30 22:37:23",
                                              "savedBy":  "fetch"
                                          },
                                          {
@@ -202949,7 +202949,7 @@
                                      ]
                     },
     "games":  {
-                  "generatedAt":  "2026-05-30 21:38:04",
+                  "generatedAt":  "2026-05-30 22:38:16",
                   "items":  [
                                 {
                                     "id":  "am-special-number-2026-151-ant-colony",
@@ -210606,7 +210606,7 @@
                             ]
               },
     "forecasts":  {
-                      "generatedAt":  "2026-05-30 21:38:23",
+                      "generatedAt":  "2026-05-30 22:38:37",
                       "items":  [
                                     {
                                         "id":  "am-forecast-special-number-2026-151",
@@ -213744,20 +213744,20 @@
       const button = document.getElementById('manual-collect');
       const status = document.getElementById('collect-status');
       if (!isHostedDashboard()) {
-        status.textContent = '&#26412;&#22320;&#25991;&#20214;&#19981;&#33021;&#30452;&#25509;&#35843;&#29992; Vercel &#37319;&#38598;&#25509;&#21475;';
+        status.textContent = '鏈湴鏂囦欢涓嶈兘鐩存帴璋冪敤 Vercel 閲囬泦鎺ュ彛';
         return;
       }
       button.disabled = true;
-      status.textContent = '&#37319;&#38598;&#20013;...';
+      status.textContent = '閲囬泦涓?..';
       try {
         const response = await fetch('/api/collect', {method: 'POST'});
         const result = await response.json();
-        if (!response.ok || !result.ok) throw new Error(result.error || '&#37319;&#38598;&#22833;&#36133;');
+        if (!response.ok || !result.ok) throw new Error(result.error || '閲囬泦澶辫触');
         await loadOnlineDataIfHosted();
-        status.textContent = `&#37319;&#38598;&#23436;&#25104;&#65306;${result.summary?.generatedAt || ''}`;
+        status.textContent = `閲囬泦瀹屾垚锛?{result.summary?.generatedAt || ''}`;
         renderOverview();
       } catch (err) {
-        status.textContent = `&#37319;&#38598;&#22833;&#36133;&#65306;${err.message}`;
+        status.textContent = `閲囬泦澶辫触锛?{err.message}`;
       } finally {
         button.disabled = false;
       }
