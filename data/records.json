@@ -1,6 +1,6 @@
 {
     "summary":  {
-                    "generatedAt":  "2026-05-31 01:21:48",
+                    "generatedAt":  "2026-05-31 09:40:29",
                     "totalRecords":  2941,
                     "totalBalls":  20587,
                     "bySource":  {
@@ -198161,7 +198161,7 @@
                                                          "15",
                                                          "17"
                                                      ],
-                                         "createdAt":  "2026-05-31 01:21:49",
+                                         "createdAt":  "2026-05-31 09:40:31",
                                          "savedBy":  "fetch"
                                      },
                                      {
@@ -198181,7 +198181,7 @@
                                                          "45",
                                                          "06"
                                                      ],
-                                         "createdAt":  "2026-05-31 01:21:49",
+                                         "createdAt":  "2026-05-31 09:40:31",
                                          "savedBy":  "fetch"
                                      }
                                  ],
@@ -198406,7 +198406,7 @@
                                                           },
                                              "verifiedCandidates":  18424,
                                              "method":  "exhaustive-49c3-portfolio",
-                                             "createdAt":  "2026-05-31 01:21:49",
+                                             "createdAt":  "2026-05-31 09:40:31",
                                              "savedBy":  "fetch"
                                          },
                                          {
@@ -198629,13 +198629,13 @@
                                                           },
                                              "verifiedCandidates":  18424,
                                              "method":  "exhaustive-49c3-portfolio",
-                                             "createdAt":  "2026-05-31 01:21:49",
+                                             "createdAt":  "2026-05-31 09:40:31",
                                              "savedBy":  "fetch"
                                          }
                                      ]
                     },
     "games":  {
-                  "generatedAt":  "2026-05-31 01:22:23",
+                  "generatedAt":  "2026-05-31 09:41:29",
                   "items":  [
                                 {
                                     "id":  "am-special-number-2026-151-ant-colony",
@@ -199680,7 +199680,7 @@
                             ]
               },
     "forecasts":  {
-                      "generatedAt":  "2026-05-31 01:22:36",
+                      "generatedAt":  "2026-05-31 09:41:34",
                       "items":  [
                                     {
                                         "id":  "am-forecast-special-number-2026-151",
@@ -200525,7 +200525,7 @@
                                 ]
                   },
     "window5":  {
-                    "generatedAt":  "2026-05-31 01:21:48",
+                    "generatedAt":  "2026-05-31 09:40:29",
                     "items":  [
                                   {
                                       "source":  "am",
@@ -200563,7 +200563,7 @@
                                       "stablePoolChangeTime":  "2026-05-31 01:05:33",
                                       "stablePoolLastIssue":  150,
                                       "stablePoolNextRecalcIssue":  170,
-                                      "computedAt":  "2026-05-31 01:21:48"
+                                      "computedAt":  "2026-05-31 09:40:29"
                                   },
                                   {
                                       "source":  "hk",
@@ -200600,7 +200600,7 @@
                                       "stablePoolChangeTime":  "2026-05-31 01:05:33",
                                       "stablePoolLastIssue":  58,
                                       "stablePoolNextRecalcIssue":  68,
-                                      "computedAt":  "2026-05-31 01:21:48"
+                                      "computedAt":  "2026-05-31 09:40:29"
                                   }
                               ]
                 }

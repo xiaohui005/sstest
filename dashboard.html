@@ -88,7 +88,7 @@
   <script id="embedded-records" type="application/json">
 {
     "summary":  {
-                    "generatedAt":  "2026-05-31 01:21:48",
+                    "generatedAt":  "2026-05-31 09:40:29",
                     "totalRecords":  2941,
                     "totalBalls":  20587,
                     "bySource":  {
@@ -198249,7 +198249,7 @@
                                                          "15",
                                                          "17"
                                                      ],
-                                         "createdAt":  "2026-05-31 01:21:49",
+                                         "createdAt":  "2026-05-31 09:40:31",
                                          "savedBy":  "fetch"
                                      },
                                      {
@@ -198269,7 +198269,7 @@
                                                          "45",
                                                          "06"
                                                      ],
-                                         "createdAt":  "2026-05-31 01:21:49",
+                                         "createdAt":  "2026-05-31 09:40:31",
                                          "savedBy":  "fetch"
                                      }
                                  ],
@@ -198494,7 +198494,7 @@
                                                           },
                                              "verifiedCandidates":  18424,
                                              "method":  "exhaustive-49c3-portfolio",
-                                             "createdAt":  "2026-05-31 01:21:49",
+                                             "createdAt":  "2026-05-31 09:40:31",
                                              "savedBy":  "fetch"
                                          },
                                          {
@@ -198717,13 +198717,13 @@
                                                           },
                                              "verifiedCandidates":  18424,
                                              "method":  "exhaustive-49c3-portfolio",
-                                             "createdAt":  "2026-05-31 01:21:49",
+                                             "createdAt":  "2026-05-31 09:40:31",
                                              "savedBy":  "fetch"
                                          }
                                      ]
                     },
     "games":  {
-                  "generatedAt":  "2026-05-31 01:22:23",
+                  "generatedAt":  "2026-05-31 09:41:29",
                   "items":  [
                                 {
                                     "id":  "am-special-number-2026-151-ant-colony",
@@ -199768,7 +199768,7 @@
                             ]
               },
     "forecasts":  {
-                      "generatedAt":  "2026-05-31 01:22:36",
+                      "generatedAt":  "2026-05-31 09:41:34",
                       "items":  [
                                     {
                                         "id":  "am-forecast-special-number-2026-151",
@@ -200613,7 +200613,7 @@
                                 ]
                   },
     "window5":  {
-                    "generatedAt":  "2026-05-31 01:21:48",
+                    "generatedAt":  "2026-05-31 09:40:29",
                     "items":  [
                                   {
                                       "source":  "am",
@@ -200651,7 +200651,7 @@
                                       "stablePoolChangeTime":  "2026-05-31 01:05:33",
                                       "stablePoolLastIssue":  150,
                                       "stablePoolNextRecalcIssue":  170,
-                                      "computedAt":  "2026-05-31 01:21:48"
+                                      "computedAt":  "2026-05-31 09:40:29"
                                   },
                                   {
                                       "source":  "hk",
@@ -200688,7 +200688,7 @@
                                       "stablePoolChangeTime":  "2026-05-31 01:05:33",
                                       "stablePoolLastIssue":  58,
                                       "stablePoolNextRecalcIssue":  68,
-                                      "computedAt":  "2026-05-31 01:21:48"
+                                      "computedAt":  "2026-05-31 09:40:29"
                                   }
                               ]
                 }
@@ -200771,20 +200771,20 @@
       const button = document.getElementById('manual-collect');
       const status = document.getElementById('collect-status');
       if (!isHostedDashboard()) {
-        status.textContent = '鏈湴鏂囦欢涓嶈兘鐩存帴璋冪敤 Vercel 閲囬泦鎺ュ彛';
+        status.textContent = '\u672c\u5730\u6587\u4ef6\u4e0d\u80fd\u76f4\u63a5\u8c03\u7528 Vercel \u91c7\u96c6\u63a5\u53e3';
         return;
       }
       button.disabled = true;
-      status.textContent = '閲囬泦涓?..';
+      status.textContent = '\u91c7\u96c6\u4e2d...';
       try {
         const response = await fetch('/api/collect', {method: 'POST'});
         const result = await response.json();
-        if (!response.ok || !result.ok) throw new Error(result.error || '閲囬泦澶辫触');
+        if (!response.ok || !result.ok) throw new Error(result.error || '\u91c7\u96c6\u5931\u8d25');
         await loadOnlineDataIfHosted();
-        status.textContent = `閲囬泦瀹屾垚锛?{result.summary?.generatedAt || ''}`;
+        status.textContent = `\u91c7\u96c6\u5b8c\u6210\uff1a${result.summary?.generatedAt || ''}`;
         renderOverview();
       } catch (err) {
-        status.textContent = `閲囬泦澶辫触锛?{err.message}`;
+        status.textContent = `\u91c7\u96c6\u5931\u8d25\uff1a${err.message}`;
       } finally {
         button.disabled = false;
       }

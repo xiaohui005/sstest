@@ -1841,20 +1841,20 @@ __EMBEDDED_JSON__
       const button = document.getElementById('manual-collect');
       const status = document.getElementById('collect-status');
       if (!isHostedDashboard()) {
-        status.textContent = '本地文件不能直接调用 Vercel 采集接口';
+        status.textContent = '\u672c\u5730\u6587\u4ef6\u4e0d\u80fd\u76f4\u63a5\u8c03\u7528 Vercel \u91c7\u96c6\u63a5\u53e3';
         return;
       }
       button.disabled = true;
-      status.textContent = '采集中...';
+      status.textContent = '\u91c7\u96c6\u4e2d...';
       try {
         const response = await fetch('/api/collect', {method: 'POST'});
         const result = await response.json();
-        if (!response.ok || !result.ok) throw new Error(result.error || '采集失败');
+        if (!response.ok || !result.ok) throw new Error(result.error || '\u91c7\u96c6\u5931\u8d25');
         await loadOnlineDataIfHosted();
-        status.textContent = `采集完成：${result.summary?.generatedAt || ''}`;
+        status.textContent = `\u91c7\u96c6\u5b8c\u6210\uff1a${result.summary?.generatedAt || ''}`;
         renderOverview();
       } catch (err) {
-        status.textContent = `采集失败：${err.message}`;
+        status.textContent = `\u91c7\u96c6\u5931\u8d25\uff1a${err.message}`;
       } finally {
         button.disabled = false;
       }

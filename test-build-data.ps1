@@ -297,6 +297,17 @@ try {
     if (-not $dashboard.Contains("fetch('/api/data'")) {
         throw 'dashboard should load online data API when hosted'
     }
+    $collectingText = '\u91c7\u96c6\u4e2d...'
+    $collectDoneText = '\u91c7\u96c6\u5b8c\u6210\uff1a'
+    $collectFailedText = '\u91c7\u96c6\u5931\u8d25\uff1a'
+    if (-not $dashboard.Contains($collectingText) -or -not $dashboard.Contains($collectDoneText) -or -not $dashboard.Contains($collectFailedText)) {
+        throw 'manual collect status should use readable Chinese text'
+    }
+    $badSingleQuoteEntity = 'status.textContent = ' + [char]39 + '&#'
+    $badTemplateEntity = 'status.textContent = ' + [char]96 + '&#'
+    if ($dashboard.Contains($badSingleQuoteEntity) -or $dashboard.Contains($badTemplateEntity)) {
+        throw 'manual collect status should not display HTML entities as text'
+    }
     if ($dashboard.Contains('data-tab="trend"') -or $dashboard.Contains('data-tab="picker"') -or $dashboard.Contains('data-tab="sandbox"')) {
         throw 'dashboard should not expose trend, picker, or sandbox modules'
     }
